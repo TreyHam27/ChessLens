@@ -2,8 +2,6 @@ name: Build signed IPA (sideload)
 
 on:
   workflow_dispatch:
-  push:
-    branches: [sideload]
 
 jobs:
   build:
@@ -49,10 +47,10 @@ jobs:
       - name: Patch bundle id + manual signing
         run: |
           PBX=ios/ChessLens.xcodeproj/project.pbxproj
-          sed -i '' 's/PRODUCT_BUNDLE_IDENTIFIER = "org.example.ChessLens"/PRODUCT_BUNDLE_IDENTIFIER = "agate6937.corn9549"/g' "$PBX"
+          sed -i '' 's/PRODUCT_BUNDLE_IDENTIFIER = "org.example.ChessLens"/PRODUCT_BUNDLE_IDENTIFIER = "app.agate6937.corn9549"/g' "$PBX"
           sed -i '' 's/CODE_SIGN_STYLE = Automatic/CODE_SIGN_STYLE = Manual/g' "$PBX"
           sed -i '' 's/DEVELOPMENT_TEAM = ""/DEVELOPMENT_TEAM = "XR4DXCS92U"/g' "$PBX"
-          grep -c "agate6937.corn9549" "$PBX"
+          grep -c "app.agate6937.corn9549" "$PBX"
 
       - name: Extract entitlements from profile
         run: |
