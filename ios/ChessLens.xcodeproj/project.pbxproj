@@ -273,10 +273,10 @@
 		};
 		F00000000000000000000005 /* XCRemoteSwiftPackageReference "onnxruntime-swift-package-manager" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/microsoft/onnxruntime-swift-package-manager";
+			repositoryURL = "https://github.com/sackheads/onnxruntime-swift-package-manager";
 			requirement = {
-				kind = exactVersion;
-				version = 1.24.2;
+				kind = revision;
+				revision = "def1e49e06770d4bd70a85160f98b78abf9f1b6d";
 			};
 		};
 		F00000000000000000000007 /* XCRemoteSwiftPackageReference "chesskit-engine" */ = {
